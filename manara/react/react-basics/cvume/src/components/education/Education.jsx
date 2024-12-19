@@ -1,6 +1,22 @@
 import "../../styles/Education.css";
 
-export default function Education() {
+export default function Education({ data, onChange }) {
+  function handleEduUniversity(e) {
+    onChange({ ...data, uniName: e.target.value });
+  }
+  function handleEduDegree(e) {
+    onChange({ ...data, degree: e.target.value });
+  }
+  function handleEduStartDate(e) {
+    onChange({ ...data, startDate: e.target.value });
+  }
+  function handleEduEndDate(e) {
+    onChange({ ...data, endDate: e.target.value });
+  }
+  function handleEduLocation(e) {
+    onChange({ ...data, location: e.target.value });
+  }
+
   return (
     <form className="education-form">
       <h2>Education</h2>
@@ -11,6 +27,7 @@ export default function Education() {
           id="university"
           placeholder="Enter Unversity"
           autoComplete="off"
+          onChange={handleEduUniversity}
         />
       </div>
       <div className="edu-input-group">
@@ -20,6 +37,7 @@ export default function Education() {
           id="edu-degree"
           placeholder="Entre Degree / Field Of Study"
           autoComplete="off"
+          onChange={handleEduDegree}
         />
       </div>
       <div className="edu-input-group edu-date">
@@ -30,6 +48,7 @@ export default function Education() {
             id="eduStartDate"
             placeholder="Enter Start Date"
             autoComplete="off"
+            onChange={handleEduStartDate}
           />
         </div>
         <div className="date-input-group">
@@ -39,6 +58,7 @@ export default function Education() {
             id="eduEndDate"
             placeholder="Enter End Date"
             autoComplete="off"
+            onChange={handleEduEndDate}
           />
         </div>
       </div>
@@ -49,6 +69,7 @@ export default function Education() {
           id="edu-location"
           placeholder="Enter Location"
           autoComplete="off"
+          onChange={handleEduLocation}
         />
       </div>
       <div className="edu-btns-group">

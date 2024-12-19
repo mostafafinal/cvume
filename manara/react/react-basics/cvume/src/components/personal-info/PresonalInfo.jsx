@@ -1,6 +1,19 @@
 import "../../styles/PersonalInfo.css";
 
-export default function PersonalInfo() {
+export default function PersonalInfo({ data, onChange }) {
+  function handlePersonalName(e) {
+    onChange({ ...data, name: e.target.value });
+  }
+  function handlePersonalEmail(e) {
+    onChange({ ...data, email: e.target.value });
+  }
+  function handlePersonalPhone(e) {
+    onChange({ ...data, phone: e.target.value });
+  }
+  function handlePersonalAddress(e) {
+    onChange({ ...data, address: e.target.value });
+  }
+
   return (
     <form className="personal-info-form">
       <h2>Personal Details</h2>
@@ -11,6 +24,7 @@ export default function PersonalInfo() {
           id="name"
           placeholder="First and last name"
           autoComplete="off"
+          onChange={handlePersonalName}
         />
       </div>
       <div className="personal-input-group">
@@ -20,6 +34,7 @@ export default function PersonalInfo() {
           id="email"
           placeholder="Enter email"
           autoComplete="off"
+          onChange={handlePersonalEmail}
         />
       </div>
       <div className="personal-input-group">
@@ -29,6 +44,7 @@ export default function PersonalInfo() {
           id="phone"
           placeholder="Enter phone number"
           autoComplete="off"
+          onChange={handlePersonalPhone}
         />
       </div>
       <div className="personal-input-group">
@@ -38,6 +54,7 @@ export default function PersonalInfo() {
           id="address"
           placeholder="City, Country"
           autoComplete="off"
+          onChange={handlePersonalAddress}
         />
       </div>
     </form>

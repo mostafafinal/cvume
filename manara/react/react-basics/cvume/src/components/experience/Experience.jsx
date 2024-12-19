@@ -1,6 +1,25 @@
 import "../../styles/Experience.css";
 
-export default function Experience() {
+export default function Experience({ data, onChange }) {
+  function handleExpCoName(e) {
+    onChange({ ...data, coName: e.target.value });
+  }
+  function handleExpJobPosition(e) {
+    onChange({ ...data, jobTitle: e.target.value });
+  }
+  function handleExpStartDate(e) {
+    onChange({ ...data, startDate: e.target.value });
+  }
+  function handleExpEndDate(e) {
+    onChange({ ...data, endDate: e.target.value });
+  }
+  function handleExpLocation(e) {
+    onChange({ ...data, location: e.target.value });
+  }
+  function handleExpJobDesc(e) {
+    onChange({ ...data, jobDesc: e.target.value });
+  }
+
   return (
     <form className="experience-form">
       <h2>Experience</h2>
@@ -11,6 +30,7 @@ export default function Experience() {
           id="coname"
           placeholder="Enter Company Name"
           autoComplete="off"
+          onChange={handleExpCoName}
         />
       </div>
       <div className="exp-input-group">
@@ -20,6 +40,7 @@ export default function Experience() {
           id="exp-position"
           placeholder="Entre Position Title"
           autoComplete="off"
+          onChange={handleExpJobPosition}
         />
       </div>
       <div className="exp-input-group exp-date">
@@ -30,6 +51,7 @@ export default function Experience() {
             id="expStartDate"
             placeholder="Enter Start Date"
             autoComplete="off"
+            onChange={handleExpStartDate}
           />
         </div>
         <div className="date-input-group">
@@ -39,6 +61,7 @@ export default function Experience() {
             id="expEndDate"
             placeholder="Enter End Date"
             autoComplete="off"
+            onChange={handleExpEndDate}
           />
         </div>
       </div>
@@ -49,6 +72,7 @@ export default function Experience() {
           id="exp-location"
           placeholder="Enter Location"
           autoComplete="off"
+          onChange={handleExpLocation}
         />
       </div>
 
@@ -57,7 +81,8 @@ export default function Experience() {
         <textarea
           id="exp-description"
           placeholder="Enter Description"
-          autoComplete="off"></textarea>
+          autoComplete="off"
+          onChange={handleExpJobDesc}></textarea>
       </div>
 
       <div className="exp-btns-group">
