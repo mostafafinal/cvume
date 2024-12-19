@@ -1,28 +1,38 @@
-import PersonalInfo from "./personal-info/PresonalInfo";
-import Education from "./education/Education";
-import Experience from "./experience/Experience";
+import PresonalInfoForm from "./personal-info/PresonalInfoForm";
+import EducationForm from "./education/EducationForm";
+import ExperienceForm from "./experience/ExperienceForm";
 import Demo from "./demo/Demo";
 import data from "./data";
 import { useState } from "react";
 import "./../styles/App.css";
 
 function App() {
-  const [personal, setPersonal] = useState(data.personal);
-  const [education, setEducation] = useState(data.education);
-  const [experience, setExperience] = useState(data.experience);
+  const [allData, setAllData] = useState(data);
 
   return (
     <div className="main-container">
       <nav>
-        <PersonalInfo data={personal} onChange={setPersonal} />
-        <Education data={education} onChange={setEducation} />
-        <Experience data={experience} onChange={setExperience} />
+        <PresonalInfoForm
+          allData={allData}
+          personalData={allData.personal}
+          onChange={setAllData}
+        />
+        <EducationForm
+          allData={allData}
+          eduData={allData.education}
+          onChange={setAllData}
+        />
+        <ExperienceForm
+          allData={allData}
+          expData={allData.experience}
+          onChange={setAllData}
+        />
       </nav>
       <main>
         <Demo
-          personal={personal}
-          education={education}
-          experience={experience}
+          personal={allData.personal}
+          education={allData.education}
+          experience={allData.experience}
         />
       </main>
     </div>

@@ -1,9 +1,11 @@
 import "../../styles/PersonalInfoForm.css";
 
-export default function PersonalInfoForm({ data, onChange }) {
+export default function PresonalInfoForm({ allData, personalData, onChange }) {
   function handlePersonalFormInput(e) {
     const property = e.target.id;
-    onChange({ ...data, [property]: e.target.value });
+    const newPersonal = { ...personalData, [property]: e.target.value };
+
+    onChange({ ...allData, personal: newPersonal });
   }
 
   return (

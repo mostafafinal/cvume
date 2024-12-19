@@ -1,10 +1,11 @@
 import "../../styles/EducationForm.css";
 
-export default function EducationForm({ data, onChange }) {
+export default function EducationForm({ allData, eduData, onChange }) {
   function handleEduFormInput(e) {
     const property = e.target.id;
+    const newEducation = { ...eduData, [property]: e.target.value };
 
-    onChange({ ...data, [property]: e.target.value });
+    onChange({ ...allData, education: newEducation });
   }
 
   return (

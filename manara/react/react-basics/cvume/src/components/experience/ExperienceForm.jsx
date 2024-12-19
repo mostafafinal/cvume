@@ -1,10 +1,11 @@
 import "../../styles/ExperienceForm.css";
 
-export default function ExperienceForm({ data, onChange }) {
+export default function ExperienceForm({ allData, expData, onChange }) {
   function handleExpFormInput(e) {
     const property = e.target.id;
+    const newExperience = { ...expData, [property]: e.target.value };
 
-    onChange({ ...data, [property]: e.target.value });
+    onChange({ ...allData, experience: newExperience });
   }
 
   return (
