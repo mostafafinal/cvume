@@ -1,22 +1,10 @@
 import "../../styles/EducationForm.css";
 
 export default function EducationForm({ data, onChange }) {
-  function handleEduUniversity(e) {
-    onChange({ ...data, uniName: e.target.value });
-  }
-  function handleEduDegree(e) {
-    const item = e.target.id;
-    onChange({ ...data, [item]: e.target.value });
-    console.log(item);
-  }
-  function handleEduStartDate(e) {
-    onChange({ ...data, startDate: e.target.value });
-  }
-  function handleEduEndDate(e) {
-    onChange({ ...data, endDate: e.target.value });
-  }
-  function handleEduLocation(e) {
-    onChange({ ...data, location: e.target.value });
+  function handleEduFormInput(e) {
+    const property = e.target.id;
+
+    onChange({ ...data, [property]: e.target.value });
   }
 
   return (
@@ -29,7 +17,7 @@ export default function EducationForm({ data, onChange }) {
           id="uniName"
           placeholder="Enter Unversity"
           autoComplete="off"
-          onChange={handleEduUniversity}
+          onChange={handleEduFormInput}
         />
       </div>
       <div className="edu-input-group">
@@ -39,7 +27,7 @@ export default function EducationForm({ data, onChange }) {
           id="eduDegree"
           placeholder="Entre Degree / Field Of Study"
           autoComplete="off"
-          onChange={handleEduDegree}
+          onChange={handleEduFormInput}
         />
       </div>
       <div className="edu-input-group edu-date">
@@ -50,7 +38,7 @@ export default function EducationForm({ data, onChange }) {
             id="eduStartDate"
             placeholder="Enter Start Date"
             autoComplete="off"
-            onChange={handleEduStartDate}
+            onChange={handleEduFormInput}
           />
         </div>
         <div className="date-input-group">
@@ -60,7 +48,7 @@ export default function EducationForm({ data, onChange }) {
             id="eduEndDate"
             placeholder="Enter End Date"
             autoComplete="off"
-            onChange={handleEduEndDate}
+            onChange={handleEduFormInput}
           />
         </div>
       </div>
@@ -71,7 +59,7 @@ export default function EducationForm({ data, onChange }) {
           id="eduLocation"
           placeholder="Enter Location"
           autoComplete="off"
-          onChange={handleEduLocation}
+          onChange={handleEduFormInput}
         />
       </div>
       <div className="edu-btns-group">

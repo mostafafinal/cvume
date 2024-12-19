@@ -1,46 +1,33 @@
 import "../../styles/ExperienceForm.css";
 
 export default function ExperienceForm({ data, onChange }) {
-  function handleExpCoName(e) {
-    onChange({ ...data, coName: e.target.value });
-  }
-  function handleExpJobPosition(e) {
-    onChange({ ...data, jobTitle: e.target.value });
-  }
-  function handleExpStartDate(e) {
-    onChange({ ...data, startDate: e.target.value });
-  }
-  function handleExpEndDate(e) {
-    onChange({ ...data, endDate: e.target.value });
-  }
-  function handleExpLocation(e) {
-    onChange({ ...data, location: e.target.value });
-  }
-  function handleExpJobDesc(e) {
-    onChange({ ...data, jobDesc: e.target.value });
+  function handleExpFormInput(e) {
+    const property = e.target.id;
+
+    onChange({ ...data, [property]: e.target.value });
   }
 
   return (
     <form className="experience-form">
       <h2>Experience</h2>
       <div className="exp-input-group">
-        <label htmlFor="coname">Company Name</label>
+        <label htmlFor="coName">Company Name</label>
         <input
           type="text"
-          id="coname"
+          id="coName"
           placeholder="Enter Company Name"
           autoComplete="off"
-          onChange={handleExpCoName}
+          onChange={handleExpFormInput}
         />
       </div>
       <div className="exp-input-group">
-        <label htmlFor="exp-position">Position Title</label>
+        <label htmlFor="jobTitle">Position Title</label>
         <input
           type="text"
-          id="exp-position"
+          id="jobTitle"
           placeholder="Entre Position Title"
           autoComplete="off"
-          onChange={handleExpJobPosition}
+          onChange={handleExpFormInput}
         />
       </div>
       <div className="exp-input-group exp-date">
@@ -51,7 +38,7 @@ export default function ExperienceForm({ data, onChange }) {
             id="expStartDate"
             placeholder="Enter Start Date"
             autoComplete="off"
-            onChange={handleExpStartDate}
+            onChange={handleExpFormInput}
           />
         </div>
         <div className="date-input-group">
@@ -61,28 +48,28 @@ export default function ExperienceForm({ data, onChange }) {
             id="expEndDate"
             placeholder="Enter End Date"
             autoComplete="off"
-            onChange={handleExpEndDate}
+            onChange={handleExpFormInput}
           />
         </div>
       </div>
       <div className="exp-input-group">
-        <label htmlFor="exp-location">Location</label>
+        <label htmlFor="expLocation">Location</label>
         <input
           type="text"
-          id="exp-location"
+          id="expLocation"
           placeholder="Enter Location"
           autoComplete="off"
-          onChange={handleExpLocation}
+          onChange={handleExpFormInput}
         />
       </div>
 
       <div className="exp-input-group">
-        <label htmlFor="exp-description">Description</label>
+        <label htmlFor="jobDesc">Description</label>
         <textarea
-          id="exp-description"
+          id="jobDesc"
           placeholder="Enter Description"
           autoComplete="off"
-          onChange={handleExpJobDesc}></textarea>
+          onChange={handleExpFormInput}></textarea>
       </div>
 
       <div className="exp-btns-group">

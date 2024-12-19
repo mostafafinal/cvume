@@ -1,17 +1,9 @@
-import "../../styles/PersonalInfo.css";
+import "../../styles/PersonalInfoForm.css";
 
-export default function PersonalInfo({ data, onChange }) {
-  function handlePersonalName(e) {
-    onChange({ ...data, name: e.target.value });
-  }
-  function handlePersonalEmail(e) {
-    onChange({ ...data, email: e.target.value });
-  }
-  function handlePersonalPhone(e) {
-    onChange({ ...data, phone: e.target.value });
-  }
-  function handlePersonalAddress(e) {
-    onChange({ ...data, address: e.target.value });
+export default function PersonalInfoForm({ data, onChange }) {
+  function handlePersonalFormInput(e) {
+    const property = e.target.id;
+    onChange({ ...data, [property]: e.target.value });
   }
 
   return (
@@ -24,7 +16,7 @@ export default function PersonalInfo({ data, onChange }) {
           id="name"
           placeholder="First and last name"
           autoComplete="off"
-          onChange={handlePersonalName}
+          onChange={handlePersonalFormInput}
         />
       </div>
       <div className="personal-input-group">
@@ -34,7 +26,7 @@ export default function PersonalInfo({ data, onChange }) {
           id="email"
           placeholder="Enter email"
           autoComplete="off"
-          onChange={handlePersonalEmail}
+          onChange={handlePersonalFormInput}
         />
       </div>
       <div className="personal-input-group">
@@ -44,7 +36,7 @@ export default function PersonalInfo({ data, onChange }) {
           id="phone"
           placeholder="Enter phone number"
           autoComplete="off"
-          onChange={handlePersonalPhone}
+          onChange={handlePersonalFormInput}
         />
       </div>
       <div className="personal-input-group">
@@ -54,7 +46,7 @@ export default function PersonalInfo({ data, onChange }) {
           id="address"
           placeholder="City, Country"
           autoComplete="off"
-          onChange={handlePersonalAddress}
+          onChange={handlePersonalFormInput}
         />
       </div>
     </form>
