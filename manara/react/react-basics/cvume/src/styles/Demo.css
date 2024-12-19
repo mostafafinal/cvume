@@ -1,0 +1,36 @@
+.personal-info-section {
+  background-color: darkslategrey;
+  color: white;
+  text-align: center;
+
+  .personal-contact {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+.education-section {
+  text-align: center;
+
+  .edu-container {
+    display: flex;
+    gap: 10px;
+  }
+}
+
+.experience-section {
+  text-align: center;
+
+  .exp-container {
+    display: flex;
+    gap: 10px;
+
+    .exp-info {
+    }
+
+    .exp-work-info {
+      text-align: start;
+    }
+  }
+}

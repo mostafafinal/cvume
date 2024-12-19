@@ -1,14 +1,21 @@
 import PersonalInfo from "./personal-info/PresonalInfo";
 import Education from "./education/Education";
 import Experience from "./experience/Experience";
+import Demo from "./demo/Demo";
+import "./../styles/App.css";
 
 function App() {
   return (
-    <>
-      <PersonalInfo />
-      <Education />
-      <Experience />
-    </>
+    <div className="main-container">
+      <nav>
+        <PersonalInfo />
+        <Education />
+        <Experience />
+      </nav>
+      <main>
+        <Demo />
+      </main>
+    </div>
   );
 }
 
