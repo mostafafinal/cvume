@@ -1,0 +1,17 @@
+.personal-info-form {
+  display: flex;
+  flex-direction: column;
+
+  background-color: aliceblue;
+  color: black;
+
+  width: 20%;
+  padding: 10px;
+  margin-bottom: 10px;
+
+  .personal-input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 5px;
+  }
+}
