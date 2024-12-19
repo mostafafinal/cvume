@@ -1,11 +1,13 @@
-import "../../styles/Education.css";
+import "../../styles/EducationForm.css";
 
-export default function Education({ data, onChange }) {
+export default function EducationForm({ data, onChange }) {
   function handleEduUniversity(e) {
     onChange({ ...data, uniName: e.target.value });
   }
   function handleEduDegree(e) {
-    onChange({ ...data, degree: e.target.value });
+    const item = e.target.id;
+    onChange({ ...data, [item]: e.target.value });
+    console.log(item);
   }
   function handleEduStartDate(e) {
     onChange({ ...data, startDate: e.target.value });
@@ -21,20 +23,20 @@ export default function Education({ data, onChange }) {
     <form className="education-form">
       <h2>Education</h2>
       <div className="edu-input-group">
-        <label htmlFor="university">University</label>
+        <label htmlFor="uniName">University</label>
         <input
           type="text"
-          id="university"
+          id="uniName"
           placeholder="Enter Unversity"
           autoComplete="off"
           onChange={handleEduUniversity}
         />
       </div>
       <div className="edu-input-group">
-        <label htmlFor="edu-degree">Degree</label>
+        <label htmlFor="eduDegree">Degree</label>
         <input
           type="text"
-          id="edu-degree"
+          id="eduDegree"
           placeholder="Entre Degree / Field Of Study"
           autoComplete="off"
           onChange={handleEduDegree}
@@ -63,10 +65,10 @@ export default function Education({ data, onChange }) {
         </div>
       </div>
       <div className="edu-input-group">
-        <label htmlFor="edu-location">Location</label>
+        <label htmlFor="eduLocation">Location</label>
         <input
           type="text"
-          id="edu-location"
+          id="eduLocation"
           placeholder="Enter Location"
           autoComplete="off"
           onChange={handleEduLocation}

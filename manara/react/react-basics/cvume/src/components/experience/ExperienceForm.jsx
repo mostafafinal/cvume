@@ -1,6 +1,6 @@
-import "../../styles/Experience.css";
+import "../../styles/ExperienceForm.css";
 
-export default function Experience({ data, onChange }) {
+export default function ExperienceForm({ data, onChange }) {
   function handleExpCoName(e) {
     onChange({ ...data, coName: e.target.value });
   }
