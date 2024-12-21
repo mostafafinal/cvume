@@ -1,3 +1,4 @@
+import Data from "../data";
 import "../../styles/EducationForm.css";
 
 export default function EducationForm({ allData, eduData, onChange }) {
@@ -8,8 +9,29 @@ export default function EducationForm({ allData, eduData, onChange }) {
     onChange({ ...allData, education: newEducation });
   }
 
+  function resetCurrEduData() {
+    const eduData = Object.keys(allData.education);
+
+    eduData.forEach((key) => (allData.education[key] = ""));
+  }
+
+  function handleSubmittedData(e) {
+    e.preventDefault();
+
+    const newEduData = {};
+    const allInputs = document.querySelectorAll(`.${e.target.className} input`);
+
+    allInputs.forEach((input) => (newEduData[input.id] = input.value));
+
+    Data.savedEduData.push(newEduData);
+
+    resetCurrEduData();
+
+    e.target.reset();
+  }
+
   return (
-    <form className="education-form">
+    <form className="education-form" onSubmit={handleSubmittedData}>
       <h2>Education</h2>
       <div className="edu-input-group">
         <label htmlFor="uniName">University</label>
@@ -71,7 +93,7 @@ export default function EducationForm({ allData, eduData, onChange }) {
           <button className="cancel" type="button">
             Cancel
           </button>
-          <button className="save" type="button">
+          <button className="save" type="submit">
             Save
           </button>
         </div>

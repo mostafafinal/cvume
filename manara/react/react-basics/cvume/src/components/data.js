@@ -20,6 +20,7 @@ const Data = {
     expLocation: "",
     jobDesc: "",
   },
+  savedEduData: [],
 };
 
 export default Data;
