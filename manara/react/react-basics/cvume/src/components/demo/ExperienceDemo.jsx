@@ -7,7 +7,7 @@ export default function ExperienceDemo({
   jobDesc,
 }) {
   return (
-    <section className="experience-section">
+    <section className="experience-demo">
       <h3>Professional Experience</h3>
       <div className="exp-container">
         <div className="exp-info">

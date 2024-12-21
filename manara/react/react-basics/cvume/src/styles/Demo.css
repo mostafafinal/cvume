@@ -1,4 +1,4 @@
-.personal-info-section {
+.personal-info-demo {
   background-color: darkslategrey;
   color: white;
   text-align: center;
@@ -10,7 +10,7 @@
   }
 }
 
-.education-section {
+.education-demo {
   text-align: center;
 
   .edu-container {
@@ -19,7 +19,7 @@
   }
 }
 
-.experience-section {
+.experience-demo {
   text-align: center;
 
   .exp-container {

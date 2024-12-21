@@ -1,10 +1,14 @@
+.education-section {
+  background-color: aliceblue;
+  color: black;
+  text-align: start;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
 .education-form {
   display: flex;
   flex-direction: column;
-  padding: 10px;
-  margin-bottom: 10px;
-  background-color: aliceblue;
-  color: black;
   .edu-input-group {
     display: flex;
     flex-direction: column;

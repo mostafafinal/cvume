@@ -1,6 +1,3 @@
-import Data from "../data";
-import "../../styles/EducationForm.css";
-
 export default function EducationForm({ allData, eduData, onChange }) {
   function handleEduFormInput(e) {
     const property = e.target.id;
@@ -32,7 +29,6 @@ export default function EducationForm({ allData, eduData, onChange }) {
 
   return (
     <form className="education-form" onSubmit={handleSubmittedData}>
-      <h2>Education</h2>
       <div className="edu-input-group">
         <label htmlFor="uniName">University</label>
         <input

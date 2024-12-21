@@ -1,10 +1,10 @@
 import PresonalInfoForm from "./personal-info/PresonalInfoForm";
-import EducationForm from "./education/EducationForm";
 import ExperienceForm from "./experience/ExperienceForm";
 import Demo from "./demo/Demo";
 import data from "./data";
 import { useState } from "react";
 import "./../styles/App.css";
+import Eduction from "./education/Education";
 
 function App() {
   const [allData, setAllData] = useState(data);
@@ -17,7 +17,7 @@ function App() {
           personalData={allData.personal}
           onChange={setAllData}
         />
-        <EducationForm
+        <Eduction
           allData={allData}
           eduData={allData.education}
           onChange={setAllData}

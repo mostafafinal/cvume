@@ -31,7 +31,7 @@ export default function EducationDemo({
   eduLocation,
 }) {
   return (
-    <section className="education-section">
+    <section className="education-demo">
       <h3>Education</h3>
       <div className="edu-container">
         <div className="edu-info">
