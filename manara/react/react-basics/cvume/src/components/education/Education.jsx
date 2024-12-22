@@ -14,6 +14,7 @@ export default function Eduction({ allData, eduData, onChange }) {
           allData={allData}
           eduData={eduData}
           onChange={onChange}
+          onSave={setAddEdu}
         />
       )}
       {!addEdu &&

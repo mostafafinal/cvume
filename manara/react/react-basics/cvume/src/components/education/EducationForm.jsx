@@ -1,9 +1,20 @@
-export default function EducationForm({ allData, eduData, onChange }) {
+import Data from "../data";
+
+export default function EducationForm({ allData, eduData, onChange, onSave }) {
   function handleEduFormInput(e) {
     const property = e.target.id;
     const newEducation = { ...eduData, [property]: e.target.value };
 
     onChange({ ...allData, education: newEducation });
+  }
+
+  function addSavedEdu() {
+    const allInputs = document.querySelectorAll(".education-form input");
+    const newEduData = {};
+
+    allInputs.forEach((input) => (newEduData[input.id] = input.value));
+
+    Data.savedEduData.push(newEduData);
   }
 
   function resetCurrEduData() {
@@ -15,16 +26,13 @@ export default function EducationForm({ allData, eduData, onChange }) {
   function handleSubmittedData(e) {
     e.preventDefault();
 
-    const newEduData = {};
-    const allInputs = document.querySelectorAll(`.${e.target.className} input`);
-
-    allInputs.forEach((input) => (newEduData[input.id] = input.value));
-
-    Data.savedEduData.push(newEduData);
+    addSavedEdu();
 
     resetCurrEduData();
 
     e.target.reset();
+
+    onSave(false);
   }
 
   return (
