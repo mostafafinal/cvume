@@ -20,7 +20,15 @@ const Data = {
     expLocation: "",
     jobDesc: "",
   },
-  savedEduData: [],
+  savedEduData: [
+    {
+      uniName: "South V",
+      eduDegree: "Art",
+      eduStartDate: "Oct 2021",
+      eduEndDate: "May 2025",
+      location: "Qena, Egypt ",
+    },
+  ],
 };
 
 export default Data;
