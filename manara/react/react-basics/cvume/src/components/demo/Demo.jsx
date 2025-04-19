@@ -1,14 +1,13 @@
-import PersonalnfoDemo from "./PersonalInfoDemo";
-import EducationDemo from "./EducationDemo";
-import ExperienceDemo from "./ExperienceDemo";
+import PersonalnfoDemo from "./MainDemo";
+import SectionDemo from "./BodyDemo";
 import "../../styles/Demo.css";
 
-export default function Demo({ personal, education, experience }) {
+export default function Demo({ data }) {
   return (
     <>
-      <PersonalnfoDemo {...personal} />
-      <EducationDemo {...education} />
-      <ExperienceDemo {...experience} />
+      <PersonalnfoDemo {...data.personal} />
+      <SectionDemo />
+      <SectionDemo />
     </>
   );
 }

@@ -1,9 +1,9 @@
-const Data = {
+const data = {
   personal: {
     name: "",
     email: "",
     phone: "",
-    addres: "",
+    location: "",
   },
   education: {
     uniName: "",
@@ -22,6 +22,7 @@ const Data = {
   },
   savedEduData: [
     {
+      id: 1,
       uniName: "South V",
       eduDegree: "Art",
       eduStartDate: "Oct 2021",
@@ -31,4 +32,4 @@ const Data = {
   ],
 };
 
-export default Data;
+export default data;
