@@ -1,13 +1,16 @@
 import PersonalnfoDemo from "./MainDemo";
-import SectionDemo from "./BodyDemo";
+import SectionDemo from "./body-demo/BodyDemo";
 import "../../styles/Demo.css";
 
 export default function Demo({ data }) {
   return (
     <>
       <PersonalnfoDemo {...data.personal} />
-      <SectionDemo />
-      <SectionDemo />
+      <SectionDemo
+        title={"Education"}
+        currData={data.education}
+        savedData={data.savedEducation}
+      />
     </>
   );
 }

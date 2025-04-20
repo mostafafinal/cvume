@@ -1,0 +1,30 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  .form-input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 5px;
+
+    &.form-date {
+      display: flex;
+      flex-direction: row;
+      gap: 0.4rem;
+
+      .date-input-group {
+        width: calc(50% - 0.2rem);
+        display: flex;
+        flex-direction: column;
+      }
+    }
+  }
+  .btns-group {
+    display: flex;
+    justify-content: space-between;
+
+    .main-btns {
+      display: flex;
+      gap: 0.4rem;
+    }
+  }
+}

@@ -1,19 +1,21 @@
-import { useState } from "react";
+import data from "./data";
 import Demo from "./demo/Demo";
 import PresonalInfoForm from "./main/personal-info/PresonalInfoForm";
-import data from "./data";
+import Education from "./main/education/Education";
+import { useState } from "react";
 import "./../styles/App.css";
 
 function App() {
-  const [currdata, setCurrData] = useState(data);
+  const [currData, setCurrData] = useState(data);
 
   return (
     <div className="main-container">
       <nav>
-        <PresonalInfoForm data={currdata} onChange={setCurrData} />
+        <PresonalInfoForm data={currData} onChange={setCurrData} />
+        <Education data={currData} onChange={setCurrData} />
       </nav>
       <main>
-        <Demo data={currdata} />
+        <Demo data={currData} />
       </main>
     </div>
   );

@@ -11,4 +11,12 @@
     background-color: aliceblue;
     color: black;
   }
+
+  .main-section {
+    background-color: aliceblue;
+    color: black;
+    text-align: start;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
 }
