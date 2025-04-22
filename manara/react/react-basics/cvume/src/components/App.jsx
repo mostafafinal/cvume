@@ -2,6 +2,7 @@ import data from "./data";
 import Demo from "./demo/Demo";
 import PresonalInfoForm from "./main/personal-info/PresonalInfoForm";
 import Education from "./main/education/Education";
+import Experience from "./main/Experience";
 import { useState } from "react";
 import "./../styles/App.css";
 
@@ -13,6 +14,7 @@ function App() {
       <nav>
         <PresonalInfoForm data={currData} onChange={setCurrData} />
         <Education data={currData} onChange={setCurrData} />
+        <Experience data={currData} onChange={setCurrData} />
       </nav>
       <main>
         <Demo data={currData} />

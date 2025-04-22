@@ -13,7 +13,6 @@ const data = {
     location: "",
     desc: "",
   },
-  savedEducation: [],
   experience: {
     name: "",
     brief: "",
@@ -22,6 +21,8 @@ const data = {
     location: "",
     desc: "",
   },
+  savedEducation: [],
+  savedExperience: [],
 };
 
 export default data;

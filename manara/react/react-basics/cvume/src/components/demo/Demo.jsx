@@ -11,6 +11,11 @@ export default function Demo({ data }) {
         currData={data.education}
         savedData={data.savedEducation}
       />
+      <SectionDemo
+        title={"Experience"}
+        currData={data.experience}
+        savedData={data.savedExperience}
+      />
     </>
   );
 }

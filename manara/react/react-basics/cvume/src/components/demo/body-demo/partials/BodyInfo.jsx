@@ -2,7 +2,7 @@ const SpatioTemp = ({ stDate, enDate, location }) => (
   <div className="body-spatiotemp">
     <div className="spatiotemp-date">
       {stDate}
-      {enDate && "–" + enDate}
+      {enDate && " – " + enDate}
     </div>
     <div className="spatiotemp-location">{location}</div>
   </div>
