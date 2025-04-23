@@ -5,7 +5,7 @@ import AddItem from "./AddItem";
 import { v4 } from "uuid";
 import { useState } from "react";
 
-const Experience = ({ data, onChange }) => {
+const Experience = ({ data, onChange, show, isEdit, onShow }) => {
   const [addExp, setAddExp] = useState(false);
   const [currExpId, setCurrExpId] = useState(null);
 
@@ -31,6 +31,11 @@ const Experience = ({ data, onChange }) => {
         }));
   };
 
+  const handleAddItem = () => {
+    setAddExp(!addExp);
+    isEdit();
+  };
+
   const handleOnSave = (e) => {
     e.preventDefault();
 
@@ -46,17 +51,20 @@ const Experience = ({ data, onChange }) => {
         }));
 
     setAddExp(!addExp);
+    isEdit();
   };
 
   const handleOnEdit = (itemId) => {
     setCurrExpId(itemId);
     setAddExp(true);
+    isEdit();
   };
 
   const handleOnCancel = () => {
     if (currExpId) {
       setAddExp(!addExp);
       setCurrExpId(null);
+      isEdit();
 
       return;
     }
@@ -79,6 +87,7 @@ const Experience = ({ data, onChange }) => {
 
       setCurrExpId(null);
       setAddExp(!addExp);
+      isEdit();
 
       return;
     }
@@ -90,9 +99,13 @@ const Experience = ({ data, onChange }) => {
     setAddExp(!addExp);
   };
 
+  const handleSectionShow = () => {
+    onShow((prev) => (prev === 2 ? 0 : 2));
+  };
+
   return (
     <div className="main-section">
-      <MainTitle title={"Experience"} />
+      <MainTitle title={"Experience"} onShow={handleSectionShow} />
       {addExp && (
         <CreateForm
           placeholder={{ name: "Job Title", brief: "Company" }}
@@ -105,6 +118,7 @@ const Experience = ({ data, onChange }) => {
         />
       )}
       {!addExp &&
+        show === 2 &&
         data.savedExperience.map((exp) => (
           <AddedItem
             key={exp.id}
@@ -112,8 +126,8 @@ const Experience = ({ data, onChange }) => {
             onEdit={() => handleOnEdit(exp.id)}
           />
         ))}
-      {!addExp && (
-        <AddItem title={"Experience"} onAdd={() => setAddExp(!addExp)} />
+      {!addExp && show === 2 && (
+        <AddItem title={"Experience"} onAdd={handleAddItem} />
       )}
     </div>
   );

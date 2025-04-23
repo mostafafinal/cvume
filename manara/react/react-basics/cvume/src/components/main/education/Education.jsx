@@ -7,7 +7,7 @@ import { useState } from "react";
 
 //TODO: Add a state for the current education
 
-const Eduction = ({ data, onChange }) => {
+const Eduction = ({ data, onChange, show, isEdit, onShow }) => {
   const [addEdu, setAddEdu] = useState(false);
   const [currEduId, setCurrEduId] = useState(null);
 
@@ -33,8 +33,14 @@ const Eduction = ({ data, onChange }) => {
         }));
   };
 
+  const handleAddItem = () => {
+    setAddEdu(!addEdu);
+    isEdit();
+  };
+
   const handleOnSave = (e) => {
     e.preventDefault();
+    isEdit();
 
     currEduId
       ? setCurrEduId(null)
@@ -53,9 +59,12 @@ const Eduction = ({ data, onChange }) => {
   const handleOnEdit = (itemId) => {
     setCurrEduId(itemId);
     setAddEdu(true);
+    isEdit();
   };
 
   const handleOnCancel = () => {
+    isEdit();
+
     if (currEduId) {
       setAddEdu(!addEdu);
       setCurrEduId(null);
@@ -67,10 +76,13 @@ const Eduction = ({ data, onChange }) => {
         ...prev,
         education: {},
       }));
+
     setAddEdu(!addEdu);
   };
 
   const handleOnDelete = () => {
+    isEdit();
+
     if (currEduId) {
       onChange((data) => ({
         ...data,
@@ -89,12 +101,17 @@ const Eduction = ({ data, onChange }) => {
       ...prev,
       education: {},
     }));
+
     setAddEdu(!addEdu);
+  };
+
+  const handleSectionShow = () => {
+    onShow((prev) => (prev === 1 ? 0 : 1));
   };
 
   return (
     <div className="main-section">
-      <MainTitle title={"Education"} />
+      <MainTitle title={"Education"} onShow={handleSectionShow} />
       {addEdu && (
         <CreateForm
           placeholder={{ name: "University Name", brief: "Degree" }}
@@ -107,6 +124,7 @@ const Eduction = ({ data, onChange }) => {
         />
       )}
       {!addEdu &&
+        show === 1 &&
         data.savedEducation.map((edu) => (
           <AddedItem
             key={edu.id}
@@ -114,8 +132,8 @@ const Eduction = ({ data, onChange }) => {
             onEdit={() => handleOnEdit(edu.id)}
           />
         ))}
-      {!addEdu && (
-        <AddItem title={"Education"} onAdd={() => setAddEdu(!addEdu)} />
+      {!addEdu && show === 1 && (
+        <AddItem title={"Education"} onAdd={handleAddItem} />
       )}
     </div>
   );

@@ -1,3 +1,5 @@
+import { v4 } from "uuid";
+
 const data = {
   personal: {
     name: "",
@@ -50,6 +52,7 @@ const demo = {
   },
   savedEducation: [
     {
+      id: v4(),
       name: "South Vallay University",
       brief: "Bacholer of Arts",
       stDate: "10/2021",
@@ -60,6 +63,7 @@ const demo = {
   ],
   savedExperience: [
     {
+      id: v4(),
       name: "Delegate",
       brief: "Egypt CSR Forum",
       stDate: "03/2022",
@@ -68,6 +72,7 @@ const demo = {
       desc: "",
     },
     {
+      id: v4(),
       name: "Operation Associate",
       brief: "Noon - The Social Learning Platform",
       stDate: "12/2020",
