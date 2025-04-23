@@ -1,4 +1,4 @@
-import data from "./data";
+import { data, demo } from "./data";
 import Demo from "./demo/Demo";
 import PresonalInfoForm from "./main/personal-info/PresonalInfoForm";
 import Education from "./main/education/Education";
@@ -7,7 +7,7 @@ import { useState } from "react";
 import "./../styles/App.css";
 
 function App() {
-  const [currData, setCurrData] = useState(data);
+  const [currData, setCurrData] = useState(demo);
 
   return (
     <div className="main-container">

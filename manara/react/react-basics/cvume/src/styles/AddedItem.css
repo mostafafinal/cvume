@@ -1,0 +1,15 @@
+@import url(index.css);
+
+.added-item {
+  cursor: pointer;
+
+  background-color: var(--section-bg-color);
+
+  padding: 1.5rem 1rem;
+  margin: 0;
+
+  &:nth-of-type(1) {
+    border-top: solid 0.3125rem var(--main-bg-color);
+  }
+  border-bottom: solid 0.3125rem var(--main-bg-color);
+}

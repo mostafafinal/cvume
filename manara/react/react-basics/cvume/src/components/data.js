@@ -25,4 +25,57 @@ const data = {
   savedExperience: [],
 };
 
-export default data;
+const demo = {
+  personal: {
+    name: "Mostafa Ahmed Hasan",
+    email: "mostafafinal55@gmail.com",
+    phone: "+201092912952",
+    location: "Egypt, Qena",
+  },
+  education: {
+    name: "",
+    brief: "",
+    stDate: "",
+    enDate: "",
+    location: "",
+    desc: "",
+  },
+  experience: {
+    name: "",
+    brief: "",
+    stDate: "",
+    enDate: "",
+    location: "",
+    desc: "",
+  },
+  savedEducation: [
+    {
+      name: "South Vallay University",
+      brief: "Bacholer of Arts",
+      stDate: "10/2021",
+      enDate: "present",
+      location: "Egypt, Qena",
+      desc: "",
+    },
+  ],
+  savedExperience: [
+    {
+      name: "Delegate",
+      brief: "Egypt CSR Forum",
+      stDate: "03/2022",
+      enDate: "04/2022",
+      location: "Egypt, Luxor",
+      desc: "",
+    },
+    {
+      name: "Operation Associate",
+      brief: "Noon - The Social Learning Platform",
+      stDate: "12/2020",
+      enDate: "12/2021",
+      location: "Egypt, El Maadi",
+      desc: "",
+    },
+  ],
+};
+
+export { data, demo };

@@ -1,11 +1,8 @@
-:root {
-  --demo-accent: #0e374e;
-  --demo-header-bg: #0e374e12;
-}
+@import url(index.css);
 
 .personal-section {
   text-align: center;
-  background: var(--demo-accent);
+  background-color: var(--demo-accent);
   color: white;
   padding: 1rem;
 
@@ -33,7 +30,7 @@
     margin: 35px 0 25px;
     text-align: center;
     font-size: 1.5rem;
-    background: var(--demo-header-bg);
+    background-color: var(--demo-section-head);
     color: var(--demo-accent);
   }
 

@@ -115,7 +115,7 @@ const Eduction = ({ data, onChange }) => {
           />
         ))}
       {!addEdu && (
-        <AddItem title={"Add Education"} onAdd={() => setAddEdu(!addEdu)} />
+        <AddItem title={"Education"} onAdd={() => setAddEdu(!addEdu)} />
       )}
     </div>
   );

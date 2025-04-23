@@ -1,0 +1,14 @@
+@import url(index.css);
+
+.main-title {
+  background-color: var(--section-bg-color);
+  color: var(--demo-accent);
+
+  font-size: 1.3125rem;
+
+  border-top-right-radius: var(--border-radius);
+  border-top-left-radius: var(--border-radius);
+
+  padding: 1.5rem var(--section-padding);
+  margin: 0;
+}

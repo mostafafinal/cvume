@@ -1,16 +1,35 @@
+@import url(index.css);
+
 .personal-info-form {
   display: flex;
   flex-direction: column;
 
-  background-color: aliceblue;
-  color: black;
+  background-color: var(--section-bg-color);
+  color: var(--demo-accent);
 
   padding: 10px;
   margin-bottom: 10px;
+
+  border-radius: var(--border-radius);
 
   .personal-input-group {
     display: flex;
     flex-direction: column;
     margin-bottom: 5px;
+    label {
+      color: var(--demo-accent);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    input {
+      background-color: var(--main-bg-color);
+      border: none;
+      padding: 0.4rem;
+      color: var(--demo-accent);
+      border-radius: var(--border-radius);
+      &:focus-visible {
+        outline: solid 0.125rem var(--demo-accent);
+      }
+    }
   }
 }

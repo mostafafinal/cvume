@@ -1,3 +1,5 @@
+import "../../../../styles/FormControls.css";
+
 const FormControls = ({ onSave, onCancel, onDelete }) => (
   <div className="btns-group">
     <button className="delete-btn" type="button" onClick={onDelete}>

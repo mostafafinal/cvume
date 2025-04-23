@@ -1,4 +1,5 @@
 import "../../../styles/PersonalInfoForm.css";
+import MainTitle from "../forms/partials/MainTitle";
 
 export default function PresonalInfoForm({ data, onChange }) {
   const handleDataChange = (e) => {
@@ -12,7 +13,7 @@ export default function PresonalInfoForm({ data, onChange }) {
 
   return (
     <form className="personal-info-form">
-      <h2>Personal Details</h2>
+      <MainTitle title={"Personal Details"} />
       <div className="personal-input-group">
         <label htmlFor="name">Full Name</label>
         <input

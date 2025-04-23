@@ -6,13 +6,13 @@ export default function SectionDemo({ title, currData, savedData }) {
   return (
     <section className="body-section">
       <BodyTitle title={title} />
-      {Object.keys(currData).length > 0 && <BodyInfo {...currData} />}
       {savedData.length > 0 &&
         savedData.map((info) => (
           <Fragment key={info.id}>
             <BodyInfo {...info} />
           </Fragment>
         ))}
+      {Object.keys(currData).length > 0 && <BodyInfo {...currData} />}
     </section>
   );
 }

@@ -1,0 +1,18 @@
+@import url(index.css);
+
+.add-btn {
+  cursor: pointer;
+  align-self: center;
+
+  padding: 0.7rem 1rem;
+  margin: 10px 0;
+
+  border-radius: 2rem;
+  border: solid var(--main-bg-color);
+
+  background-color: var(--section-bg-color);
+  color: var(--demo-accent);
+
+  font-weight: 700;
+  font-size: 0.9rem;
+}

@@ -113,7 +113,7 @@ const Experience = ({ data, onChange }) => {
           />
         ))}
       {!addExp && (
-        <AddItem title={"Add Experience"} onAdd={() => setAddExp(!addExp)} />
+        <AddItem title={"Experience"} onAdd={() => setAddExp(!addExp)} />
       )}
     </div>
   );
