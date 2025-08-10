@@ -1,139 +1,126 @@
-import MainTitle from "../forms/partials/MainTitle";
-import CreateForm from "../forms/CreateForm";
-import AddedItem from "../AddedItem";
-import AddItem from "../AddItem";
-import { v4 } from "uuid";
-import { useState } from "react";
+import MainTitle from '../forms/partials/MainTitle';
+import CreateForm from '../forms/CreateForm';
+import AddedItem from '../AddedItem';
+import AddItem from '../AddItem';
+import { useState } from 'react';
+import { useEdu } from '../../../context/EduContext';
+import { v4 } from 'uuid';
 
-//TODO: Add a state for the current education
-
-const Eduction = ({ data, onChange, show, isEdit, onShow }) => {
-  const [addEdu, setAddEdu] = useState(false);
+const Eduction = ({ show, isEdit, onShow }) => {
+  const { eduData, dispatch } = useEdu();
+  const [editEdu, setEditEdu] = useState(false);
   const [currEduId, setCurrEduId] = useState(null);
 
-  const currEdu =
-    currEduId && data.savedEducation.find((item) => item.id === currEduId);
+  const currEdu = currEduId && eduData.data.find(item => item.id === currEduId);
 
-  const handleDataChange = (e) => {
-    const prop = e.target.id;
+  const handleNewEdu = () => {
+    const id = v4();
 
-    currEduId
-      ? onChange((prev) => ({
-          ...prev,
-          savedEducation: [
-            ...prev.savedEducation.map((edu) => {
-              if (edu.id === currEduId)
-                return { ...edu, [prop]: e.target.value };
-            }),
-          ],
-        }))
-      : onChange((prev) => ({
-          ...prev,
-          education: { ...prev.education, [prop]: e.target.value },
-        }));
+    dispatch({
+      type: 'create',
+      id: id,
+    });
+
+    setCurrEduId(id);
+  };
+
+  const handleDataChange = e => {
+    dispatch({
+      type: 'change',
+      item: currEdu,
+      prop: e.target.id,
+      value: e.target.value,
+    });
   };
 
   const handleAddItem = () => {
-    setAddEdu(!addEdu);
+    handleNewEdu();
+    setEditEdu(!editEdu);
     isEdit();
   };
 
-  const handleOnSave = (e) => {
+  const handleOnSave = e => {
     e.preventDefault();
+
     isEdit();
+    setEditEdu(!editEdu);
 
-    currEduId
-      ? setCurrEduId(null)
-      : onChange((prev) => ({
-          ...prev,
-          savedEducation: [
-            ...prev.savedEducation,
-            { ...data.education, id: v4() },
-          ],
-          education: {},
-        }));
+    setEditEdu(null);
 
-    setAddEdu(!addEdu);
+    if (eduData.backup.id)
+      dispatch({
+        type: 'delete_backup',
+      });
   };
 
-  const handleOnEdit = (itemId) => {
+  const handleOnEdit = itemId => {
     setCurrEduId(itemId);
-    setAddEdu(true);
+
+    dispatch({
+      type: 'backup',
+      id: itemId,
+    });
+
+    setEditEdu(!editEdu);
     isEdit();
   };
 
   const handleOnCancel = () => {
     isEdit();
+    setEditEdu(!editEdu);
 
-    if (currEduId) {
-      setAddEdu(!addEdu);
-      setCurrEduId(null);
+    if (eduData.backup.id)
+      return dispatch({
+        type: 'restore_backup',
+      });
 
-      return;
-    }
-    Object.keys(data.education).length > 0 &&
-      onChange((prev) => ({
-        ...prev,
-        education: {},
-      }));
-
-    setAddEdu(!addEdu);
+    dispatch({
+      type: 'delete',
+      id: currEdu.id,
+    });
   };
 
   const handleOnDelete = () => {
     isEdit();
 
-    if (currEduId) {
-      onChange((data) => ({
-        ...data,
-        savedEducation: [
-          ...data.savedEducation.filter((item) => item.id !== currEduId),
-        ],
-      }));
+    dispatch({ type: 'delete', id: currEdu.id });
 
-      setCurrEduId(null);
-      setAddEdu(!addEdu);
-
-      return;
-    }
-
-    onChange((prev) => ({
-      ...prev,
-      education: {},
-    }));
-
-    setAddEdu(!addEdu);
+    setEditEdu(!editEdu);
   };
 
   const handleSectionShow = () => {
-    onShow((prev) => (prev === 1 ? 0 : 1));
+    onShow(prev => (prev === 1 ? 0 : 1));
   };
 
   return (
-    <div className="main-section">
-      <MainTitle title={"Education"} onShow={handleSectionShow} />
-      {addEdu && (
+    <div className='main-section'>
+      <MainTitle title={'Education'} onShow={handleSectionShow} />
+      {editEdu && (
         <CreateForm
-          placeholder={{ name: "University Name", brief: "Degree" }}
-          onChange={(e) => handleDataChange(e, currEduId)}
+          placeholder={{ name: 'University Name', brief: 'Degree' }}
+          onChange={e => {
+            handleDataChange(e, currEdu.id);
+          }}
           onSave={handleOnSave}
           onCancel={handleOnCancel}
           onDelete={handleOnDelete}
           currItem={currEdu}
-          currDataId={currEduId}
+          currDataId={currEdu.id}
         />
       )}
-      {!addEdu &&
+
+      {!editEdu &&
         show === 1 &&
-        data.savedEducation.map((edu) => (
+        eduData.data.map(edu => (
           <AddedItem
             key={edu.id}
             title={edu.name}
             onEdit={() => handleOnEdit(edu.id)}
           />
         ))}
-      {!addEdu && show === 1 && (
-        <AddItem title={"Education"} onAdd={handleAddItem} />
+
+      {!editEdu && show === 1 && (
+        <AddItem title={'Education'} onAdd={handleAddItem} />
       )}
     </div>
   );
