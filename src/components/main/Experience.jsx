@@ -1,133 +1,126 @@
-import MainTitle from "./forms/partials/MainTitle";
-import CreateForm from "./forms/CreateForm";
-import AddedItem from "./AddedItem";
-import AddItem from "./AddItem";
-import { v4 } from "uuid";
-import { useState } from "react";
+import MainTitle from './forms/partials/MainTitle';
+import CreateForm from './forms/CreateForm';
+import AddedItem from './AddedItem';
+import AddItem from './AddItem';
+import { useState } from 'react';
+import { useExp } from '../../context/ExpContext';
+import { v4 } from 'uuid';
 
-const Experience = ({ data, onChange, show, isEdit, onShow }) => {
-  const [addExp, setAddExp] = useState(false);
+const Experience = ({ show, isEdit, onShow }) => {
+  const { expData, dispatch } = useExp();
+  const [editExp, setEditExp] = useState(false);
   const [currExpId, setCurrExpId] = useState(null);
 
-  const currExp =
-    currExpId && data.savedExperience.find((item) => item.id === currExpId);
+  const currExp = currExpId && expData.data.find(item => item.id === currExpId);
 
-  const handleDataChange = (e) => {
-    const prop = e.target.id;
+  const handleNewExp = () => {
+    const id = v4();
 
-    currExpId
-      ? onChange((prev) => ({
-          ...prev,
-          savedExperience: [
-            ...prev.savedExperience.map((exp) => {
-              if (exp.id === currExpId)
-                return { ...exp, [prop]: e.target.value };
-            }),
-          ],
-        }))
-      : onChange((prev) => ({
-          ...prev,
-          experience: { ...prev.experience, [prop]: e.target.value },
-        }));
+    dispatch({
+      type: 'create',
+      id: id,
+    });
+
+    setCurrExpId(id);
+  };
+
+  const handleDataChange = e => {
+    dispatch({
+      type: 'change',
+      item: currExp,
+      prop: e.target.id,
+      value: e.target.value,
+    });
   };
 
   const handleAddItem = () => {
-    setAddExp(!addExp);
+    handleNewExp();
+    setEditExp(!editExp);
     isEdit();
   };
 
-  const handleOnSave = (e) => {
+  const handleOnSave = e => {
     e.preventDefault();
 
-    currExpId
-      ? setCurrExpId(null)
-      : onChange((prev) => ({
-          ...prev,
-          savedExperience: [
-            ...prev.savedExperience,
-            { ...data.experience, id: v4() },
-          ],
-          experience: {},
-        }));
-
-    setAddExp(!addExp);
     isEdit();
+    setEditExp(!editExp);
+
+    setEditExp(null);
+
+    if (expData.backup.id)
+      dispatch({
+        type: 'delete_backup',
+      });
   };
 
-  const handleOnEdit = (itemId) => {
+  const handleOnEdit = itemId => {
     setCurrExpId(itemId);
-    setAddExp(true);
+
+    dispatch({
+      type: 'backup',
+      id: itemId,
+    });
+
+    setEditExp(!editExp);
     isEdit();
   };
 
   const handleOnCancel = () => {
-    if (currExpId) {
-      setAddExp(!addExp);
-      setCurrExpId(null);
-      isEdit();
+    isEdit();
+    setEditExp(!editExp);
 
-      return;
-    }
-    Object.keys(data.experience).length > 0 &&
-      onChange((prev) => ({
-        ...prev,
-        experience: {},
-      }));
-    setAddExp(!addExp);
+    if (expData.backup.id)
+      return dispatch({
+        type: 'restore_backup',
+      });
+
+    dispatch({
+      type: 'delete',
+      id: currExp.id,
+    });
   };
 
   const handleOnDelete = () => {
-    if (currExpId) {
-      onChange((data) => ({
-        ...data,
-        savedExperience: [
-          ...data.savedExperience.filter((item) => item.id !== currExpId),
-        ],
-      }));
+    isEdit();
 
-      setCurrExpId(null);
-      setAddExp(!addExp);
-      isEdit();
+    dispatch({ type: 'delete', id: currExp.id });
 
-      return;
-    }
-
-    onChange((prev) => ({
-      ...prev,
-      experience: {},
-    }));
-    setAddExp(!addExp);
+    setEditExp(!editExp);
   };
 
   const handleSectionShow = () => {
-    onShow((prev) => (prev === 2 ? 0 : 2));
+    onShow(prev => (prev === 1 ? 0 : 1));
   };
 
   return (
-    <div className="main-section">
-      <MainTitle title={"Experience"} onShow={handleSectionShow} />
-      {addExp && (
+    <div className='main-section'>
+      <MainTitle title={'Experience'} onShow={handleSectionShow} />
+      {editExp && (
         <CreateForm
-          placeholder={{ name: "Job Title", brief: "Company" }}
-          onChange={(e) => handleDataChange(e, currExpId)}
+          placeholder={{ name: 'Job Title', brief: 'Company' }}
+          onChange={e => {
+            handleDataChange(e, currExp.id);
+          }}
           onSave={handleOnSave}
           onCancel={handleOnCancel}
           onDelete={handleOnDelete}
           currItem={currExp}
-          currDataId={currExpId}
+          currDataId={currExp.id}
         />
       )}
-      {!addExp &&
-        show === 2 &&
-        data.savedExperience.map((exp) => (
+
+      {!editExp &&
+        show === 1 &&
+        expData.data.map(exp => (
           <AddedItem
             key={exp.id}
             title={exp.name}
             onEdit={() => handleOnEdit(exp.id)}
           />
         ))}
-      {!addExp && show === 2 && (
-        <AddItem title={"Experience"} onAdd={handleAddItem} />
+
+      {!editExp && show === 1 && (
+        <AddItem title={'Experience'} onAdd={handleAddItem} />
       )}
     </div>
   );

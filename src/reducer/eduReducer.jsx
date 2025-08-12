@@ -37,16 +37,12 @@ const eduReducer = (eduData, action) => {
         backup: {},
       };
 
-    case 'delete': {
-      const filtered = eduData.data.filter(e => e.id != action.id);
-
-      console.log('filtered data:', filtered);
+    case 'delete':
       return {
         ...eduData,
-        data: filtered,
+        data: eduData.data.filter(e => e.id != action.id),
         backup: {},
       };
-    }
   }
 };
 
