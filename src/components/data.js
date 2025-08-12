@@ -106,4 +106,36 @@ const eduData = {
   },
 };
 
-export { data, demo, eduData };
+const expData = {
+  data: [
+    {
+      id: v4(),
+      name: 'Delegate',
+      brief: 'Egypt CSR Forum',
+      stDate: '03/2022',
+      enDate: '04/2022',
+      location: 'Egypt, Luxor',
+      desc: '',
+    },
+    {
+      id: v4(),
+      name: 'Operation Associate',
+      brief: 'Noon - The Social Learning Platform',
+      stDate: '12/2020',
+      enDate: '12/2021',
+      location: 'Egypt, El Maadi',
+      desc: '',
+    },
+  ],
+  backup: {},
+  newExp: {
+    name: '',
+    brief: '',
+    stDate: '',
+    enDate: '',
+    location: '',
+    desc: '',
+  },
+};
+
+export { data, demo, eduData, expData };
