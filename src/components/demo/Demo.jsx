@@ -1,13 +1,12 @@
 import PersonalnfoDemo from './MainDemo';
-import '../../styles/Demo.css';
 import EduDemo from './body-demo/EduDemo';
 import ExpDemo from './body-demo/ExpDemo';
+import '../../styles/Demo.css';
 
 export default function Demo() {
   return (
     <>
-      {/* <PersonalnfoDemo {...data.personal} /> */}
-
+      <PersonalnfoDemo />
       <EduDemo />
       <ExpDemo />
     </>

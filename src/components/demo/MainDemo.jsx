@@ -1,13 +1,17 @@
-const ContactInfo = ({ data }) => <span className="contact-data">{data}</span>;
+import { usePersonal } from '../../context/PersonalContext';
 
-export default function PersonalDemo({ name, email, phone, location }) {
+const ContactInfo = ({ data }) => <span className='contact-data'>{data}</span>;
+
+export default function PersonalDemo() {
+  const { personalData } = usePersonal();
+
   return (
-    <section className="personal-section">
-      <h1 className="name">{name}</h1>
-      <div className="personal-contact">
-        <ContactInfo data={email} />
-        <ContactInfo data={phone} />
-        <ContactInfo data={location} />
+    <section className='personal-section'>
+      <h1 className='name'>{personalData.name}</h1>
+      <div className='personal-contact'>
+        <ContactInfo data={personalData.email} />
+        <ContactInfo data={personalData.phone} />
+        <ContactInfo data={personalData.location} />
       </div>
     </section>
   );
