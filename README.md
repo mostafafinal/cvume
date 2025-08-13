@@ -6,6 +6,8 @@ CVume is a dynamic and user-friendly CV builder app built using **React**, **Rea
 
 ## Demo
 
+https://github.com/user-attachments/assets/41169b56-9157-4f03-8041-1c0ab1067a90
+
 ---
 
 ## Features
