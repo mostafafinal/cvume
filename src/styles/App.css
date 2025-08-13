@@ -12,6 +12,7 @@
     width: 68%;
     background-color: var(--section-bg-color);
     color: var(--demo-accent);
+    cursor: pointer;
   }
 
   .main-section {

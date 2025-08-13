@@ -7,10 +7,12 @@ import EduProvider from '../context/EduContext';
 import ExpProvider from '../context/ExpContext';
 import PersonalProvider from '../context/PersonalContext';
 import './../styles/App.css';
+import { usePDF } from 'react-to-pdf';
 
 function App() {
   const [accordion, setAccordion] = useState(1);
   const [edit, setEdit] = useState(undefined);
+  const { toPDF, targetRef } = usePDF({ filename: 'CVume.pdf' });
 
   return (
     <PersonalProvider>
@@ -38,7 +40,7 @@ function App() {
                 />
               )}
             </nav>
-            <main>
+            <main onClick={() => toPDF()} ref={targetRef}>
               <Demo />
             </main>
           </div>
