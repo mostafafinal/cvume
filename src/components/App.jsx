@@ -10,7 +10,7 @@ import './../styles/App.css';
 import { usePDF } from 'react-to-pdf';
 
 function App() {
-  const [accordion, setAccordion] = useState(1);
+  const [accordion, setAccordion] = useState('edu');
   const [edit, setEdit] = useState(undefined);
   const { toPDF, targetRef } = usePDF({ filename: 'CVume.pdf' });
 
@@ -24,7 +24,7 @@ function App() {
               {(edit === undefined || edit === 'edu') && (
                 <Education
                   show={accordion}
-                  onShow={setAccordion}
+                  onShow={() => setAccordion('edu')}
                   isEdit={() =>
                     setEdit(e => (e === undefined ? 'edu' : undefined))
                   }
@@ -33,7 +33,7 @@ function App() {
               {(edit === undefined || edit === 'exp') && (
                 <Experience
                   show={accordion}
-                  onShow={setAccordion}
+                  onShow={() => setAccordion('exp')}
                   isEdit={() =>
                     setEdit(e => (e === undefined ? 'exp' : undefined))
                   }

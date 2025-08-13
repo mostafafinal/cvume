@@ -88,13 +88,9 @@ const Experience = ({ show, isEdit, onShow }) => {
     setEditExp(!editExp);
   };
 
-  const handleSectionShow = () => {
-    onShow(prev => (prev === 1 ? 0 : 1));
-  };
-
   return (
     <div className='main-section'>
-      <MainTitle title={'Experience'} onShow={handleSectionShow} />
+      <MainTitle title={'Experience'} onShow={onShow} />
       {editExp && (
         <CreateForm
           placeholder={{ name: 'Job Title', brief: 'Company' }}
@@ -110,7 +106,7 @@ const Experience = ({ show, isEdit, onShow }) => {
       )}
 
       {!editExp &&
-        show === 1 &&
+        show === 'exp' &&
         expData.data.map(exp => (
           <AddedItem
             key={exp.id}
@@ -119,7 +115,7 @@ const Experience = ({ show, isEdit, onShow }) => {
           />
         ))}
 
-      {!editExp && show === 1 && (
+      {!editExp && show === 'exp' && (
         <AddItem title={'Experience'} onAdd={handleAddItem} />
       )}
     </div>

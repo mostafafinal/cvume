@@ -88,13 +88,9 @@ const Eduction = ({ show, isEdit, onShow }) => {
     setEditEdu(!editEdu);
   };
 
-  const handleSectionShow = () => {
-    onShow(prev => (prev === 1 ? 0 : 1));
-  };
-
   return (
     <div className='main-section'>
-      <MainTitle title={'Education'} onShow={handleSectionShow} />
+      <MainTitle title={'Education'} onShow={onShow} />
       {editEdu && (
         <CreateForm
           placeholder={{ name: 'University Name', brief: 'Degree' }}
@@ -110,7 +106,7 @@ const Eduction = ({ show, isEdit, onShow }) => {
       )}
 
       {!editEdu &&
-        show === 1 &&
+        show === 'edu' &&
         eduData.data.map(edu => (
           <AddedItem
             key={edu.id}
@@ -119,7 +115,7 @@ const Eduction = ({ show, isEdit, onShow }) => {
           />
         ))}
 
-      {!editEdu && show === 1 && (
+      {!editEdu && show === 'edu' && (
         <AddItem title={'Education'} onAdd={handleAddItem} />
       )}
     </div>
